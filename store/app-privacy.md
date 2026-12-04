@@ -1,7 +1,7 @@
 # App Privacy の回答
 
 - 状態: 実装とSDKソースを照合して採用した回答。ASC画面への登録・公開は別途確認する。
-- 最終更新: 2026-12-01
+- 最終更新: 2026-12-05
 
 
 
@@ -42,3 +42,10 @@ SDK根拠: [Sentry Cocoa 8.58.0 SentryClient.m](https://github.com/getsentry/sen
 - 初回の案内で選ぶ立場（`onboarding_answered` の `role`: `coach`／`player`／`other`）は、操作ではなく本人の立場を表すので、「その他のデータ／その他のデータタイプ」として申告する。ユーザーに関連付けあり（匿名IDと一緒に送る）、トラッキングに使わない、目的は「アナリティクス」（2026-12-01 作者承認）。
 - マニフェストに `NSPrivacyCollectedDataTypeOtherDataTypes` を、関連付けtrue、追跡false、目的Analyticsで加える。
 - ほかに足すイベント（`lines_set`、`onboarding_shown`、`onboarding_closed`、`sample_finished`、`placement_confirmed`、`review_requested`）は固定値による操作情報で、既存の「製品の操作」の範囲。線の形や座標は送らない。評価の依頼は OS の画面で、アプリは評価の内容も画面が出たかも受け取らない。
+
+## 1.4.0 で足す計測
+
+- 足すイベント（`tactic_played`、`player_view_started`、`tactic_duplicated`、`create_left`、`purchase_sheet_closed`、`purchase_failed`、`grid_changed`）は、固定値による操作情報で、既存の「製品の操作」の範囲。`purchase_sheet_closed` の `purchased`／`restored` と `purchase_failed` は、既存の「購入履歴」の範囲。
+- すべてのイベントに付ける `app_version` は、アプリのバージョン（数字とドット、ビルド番号なし）で、同じ匿名IDの操作イベントの属性。新しいデータの種類ではない。
+- `purchase_sheet_shown` の `reason` から `features` を取り除く。データの種類は変わらない。
+- データの種類・関連付け・追跡・利用目的は上表から変わらない。App Store Connect の「Appのプライバシー」の回答とプライバシーマニフェストは変更しない。
